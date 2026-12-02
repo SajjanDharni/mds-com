@@ -1,0 +1,4 @@
+[
+  { "slug": "vsd-series-a", "title": "Variable Speed Drive – Series A", "category": "Variable Speed Drives", "excerpt": "General-purpose AC drive for pumps and fans, 0.75–90 kW.", "date": "2026-10-01", "showOnHome": true, "art": "drive", "specs": { "Power range": "0.75 – 90 kW", "Input": "3-phase 380–480 V, 50/60 Hz (415 V, 50 Hz in Australia)", "Enclosure": "IP20 / IP54", "Control": "V/Hz, sensorless vector", "Standards": "IEC 61800 / AS/NZS 61800" } },
+  { "slug": "distribution-transformer", "title": "Dry-type Distribution Transformer", "category": "Transformers", "excerpt": "Three-phase dry-type transformers for industrial and commercial supply.", "date": "2026-09-15", "showOnHome": true, "art": "transformer", "specs": { "Rating": "25 – 2500 kVA", "Primary": "Up to 11 kV", "Cooling": "AN / AF", "Insulation": "Class F", "Standards": "IEC 60076-11 / AS 60076" } }
+]

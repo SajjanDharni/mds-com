@@ -1,0 +1,5 @@
+[
+  { "slug": "substation-as-built-drawings", "title": "Electrical as-built drawings for a plant substation", "excerpt": "Converted scanned paper schematics and site markups into a clean, layered CAD set in two weeks.", "client": "Manufacturing plant", "industry": "As-built", "date": "2026-09-10", "showOnHome": true, "art": "sld" },
+  { "slug": "vsd-pump-station-schematics", "title": "VSD retrofit schematics for a pump station", "excerpt": "Control and power schematics, panel layout and cable schedule for six pumps moving to variable speed drives.", "client": "Water utility", "industry": "Drives", "date": "2026-07-22", "showOnHome": true, "art": "schematic" },
+  { "slug": "mcc-panel-layouts", "title": "Motor control centre panel layouts and schematics", "excerpt": "Single-line diagrams, general arrangement and wiring schedules for a 24-feeder MCC.", "client": "Electrical contractor", "industry": "Control panels", "date": "2026-05-14", "showOnHome": true, "art": "ga" }
+]

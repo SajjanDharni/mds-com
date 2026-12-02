@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manjeetdraftingsolutions.com/sitemap.xml
