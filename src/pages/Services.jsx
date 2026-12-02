@@ -1,7 +1,6 @@
 import PageHeader from '@/components/PageHeader'
 import { ProjectCard } from '@/components/Cards'
 import { projects } from '@/lib/projects'
-import { useSeo } from '@/lib/useSeo'
 
 const offerings = [
   ['Electrical schematics', 'Single-line diagrams, control and wiring schematics for drives and panels.'],
@@ -11,7 +10,6 @@ const offerings = [
 ]
 
 export default function Services() {
-  useSeo('Services', 'Electrical CAD drafting: schematics, panel and MCC layouts, as-built drawings, with recent project case studies.')
   return (
     <>
       <PageHeader eyebrow="Services" title="Electrical CAD drafting solutions">

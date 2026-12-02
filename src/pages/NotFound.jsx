@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom'
-import { useSeo } from '@/lib/useSeo'
 
 export default function NotFound() {
-  useSeo('Page not found')
   return (
     <div className="container-page py-20 text-center">
       <h1 className="text-3xl font-black text-navy-900 dark:text-white">Page not found</h1>

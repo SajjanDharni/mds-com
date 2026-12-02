@@ -3,7 +3,6 @@ import WorkImage from '@/components/WorkImage'
 import { ProductCard, ProjectCard } from '@/components/Cards'
 import { products } from '@/lib/products'
 import { projects } from '@/lib/projects'
-import { useSeo } from '@/lib/useSeo'
 
 const strengths = [
   { n: '01', t: 'Motor control', d: 'Variable speed drives matched to your motor and process.' },
@@ -14,7 +13,6 @@ const strengths = [
 const formats = ['DWG', 'DXF', 'PDF', 'STEP', 'IGES']
 
 export default function Home() {
-  useSeo('', 'Professional electrical CAD drafting: schematics, panel layouts and as-built drawings. Manjeet Drafting Solutions.')
   return (
     <>
       <section className="hero-bg relative isolate overflow-hidden">

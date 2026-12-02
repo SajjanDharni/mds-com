@@ -2,13 +2,11 @@ import { Link, useParams } from 'react-router-dom'
 import Markdown from '@/components/Markdown'
 import ProductImage from '@/components/ProductImage'
 import { products } from '@/lib/products'
-import { useSeo } from '@/lib/useSeo'
 import NotFound from './NotFound'
 
 export default function ProductPage() {
   const { slug } = useParams()
   const p = products.get(slug)
-  useSeo(p?.title, p?.excerpt)
   if (!p) return <NotFound />
   return (
     <article className="container-page py-10 sm:py-14">

@@ -3,14 +3,12 @@ import * as Tabs from '@radix-ui/react-tabs'
 import PageHeader from '@/components/PageHeader'
 import { ProductCard } from '@/components/Cards'
 import { products, productCategories } from '@/lib/products'
-import { useSeo } from '@/lib/useSeo'
 
 const tabs = ['All', ...productCategories.map((c) => c.name)]
 const trigger =
   'shrink-0 rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 data-[state=active]:border-navy-900 data-[state=active]:bg-navy-900 data-[state=active]:text-white dark:border-white/20 dark:text-slate-300 dark:data-[state=active]:border-blueprint dark:data-[state=active]:bg-blueprint dark:data-[state=active]:text-navy-950'
 
 export default function Products() {
-  useSeo('Products', 'Variable speed drives and dry-type transformers for industrial applications.')
   const [tab, setTab] = useState('All')
   const list = tab === 'All' ? products.all : products.all.filter((p) => p.category === tab)
   return (

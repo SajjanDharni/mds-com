@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router-dom'
 import * as Dialog from '@radix-ui/react-dialog'
 import Logo from './Logo'
 import ThemeToggle from './ThemeToggle'
-import { nav } from '@/site'
+import { nav, site } from '@/site'
 
 const link = ({ isActive }) =>
   `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
@@ -16,7 +16,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-navy-900/95 text-white backdrop-blur">
       <div className="container-page flex h-14 items-center justify-between sm:h-16">
-        <Link to="/" aria-label="Manjeet Drafting Solutions home" className="flex items-center gap-2.5">
+        <Link to="/" aria-label={`${site.name} home`} className="flex items-center gap-2.5">
           <Logo onDark className="h-10 w-auto sm:h-12" />
           <span className="leading-tight">
             <span className="block text-sm font-black uppercase tracking-wide text-white sm:text-base">Manjeet</span>

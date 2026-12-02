@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 // Dark / light switch. Toggles the "dark" class on <html> and remembers the choice.
 // Dark is the default; the saved choice is applied before first paint by index.html.
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
+  // Starts as the default (dark) so server and client markup match; synced after mount.
+  const [dark, setDark] = useState(true)
+  useEffect(() => setDark(document.documentElement.classList.contains('dark')), [])
 
   const toggle = () => {
     const next = !dark
