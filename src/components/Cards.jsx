@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
-import WorkImage from '@/components/WorkImage'
-import ProductPicture from '@/components/ProductPicture'
+import ContentImage from '@/components/ContentImage'
 
 function Card({ to, image, label, title, excerpt }) {
   return (
@@ -16,9 +15,9 @@ function Card({ to, image, label, title, excerpt }) {
 }
 
 export const ProjectCard = ({ p }) => (
-  <Card to={`/services/${p.slug}`} image={<WorkImage kind={p.art} className="aspect-[4/3] w-full rounded-lg" />} label={p.industry} title={p.title} excerpt={p.excerpt} />
+  <Card to={`/services/${p.slug}`} image={<ContentImage loading="lazy" file={p.image} alt={p.title} className="aspect-[4/3] w-full rounded-lg object-cover" />} label={p.industry} title={p.title} excerpt={p.excerpt} />
 )
 
 export const ProductCard = ({ p }) => (
-  <Card to={`/products/${p.slug}`} image={<ProductPicture product={p} className="aspect-[5/4] w-full" />} label={p.category} title={p.title} excerpt={p.excerpt} />
+  <Card to={`/products/${p.slug}`} image={<ContentImage loading="lazy" file={p.image} alt={p.title} className="aspect-[5/4] w-full rounded-lg object-cover" />} label={p.category} title={p.title} excerpt={p.excerpt} />
 )

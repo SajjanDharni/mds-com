@@ -14,15 +14,17 @@ Website for Manjeet Drafting Solutions: React, Vite, Tailwind and Radix UI, prer
 ## Adding a product or project
 1. Add `<slug>.md` with the description to the products or projects content folder.
 2. Add an entry to that folder's `index.json`:
-   - Products: `slug`, `title`, `category`, `excerpt`, `date`, `art`, `specs`
+   - Products: `slug`, `title`, `category`, `excerpt`, `date`, `image`, `specs`
    - Projects: copy the fields of an existing entry
 3. Set `"showOnHome": true` to list it on the home page.
 
-For a real photo, put it in the images folder under `public` and set `image` to its file name; it replaces the illustration. Use a white background, and only photos you have permission to use.
+Product filter tabs come from the `category` values.
 
-Product filter tabs come from the `category` values. `art` picks the illustration:
-- Products: `drive`, `transformer`, `oiltransformer`, `softstarter`, `panel`, `option`
-- Projects: `sld`, `schematic`, `ga`
+## Images
+- All photos and drawings are files in the images folder under `public`. Content refers to them by file name, never by drawing them in components.
+- Products suit a 5:4 shape and projects 4:3; other shapes are cropped to fit.
+- Save photos as WebP, about 1200px wide and ideally under 100 KB. Keep drawings as SVG.
+- Use only photos you have permission to use.
 
 ## Contact form
 - Sends through Web3Forms using `VITE_WEB3FORMS_KEY` in `.env` (template: `.env.example`). The key is read at build time, so rebuild after changing it.
@@ -47,7 +49,7 @@ Product filter tabs come from the `category` values. `art` picks the illustratio
 | Primary | `--navy-*` | `navy-*` | Headings, buttons, footer, dark surfaces |
 | Secondary | `--bp`, `--bp-dark`, `--bp-light` | `blueprint` | Links, rules, highlights |
 
-- Never hard-code brand colours in components or classes; use the Tailwind names or `rgb(var(--...))`. The SVG illustrations are the exception.
+- Never hard-code brand colours in components or classes; use the Tailwind names or `rgb(var(--...))`. The SVG image files are the exception.
 
 ## SEO
 - One `h1` per page, then `h2`, then `h3`, with no skipped levels.

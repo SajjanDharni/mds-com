@@ -9,7 +9,8 @@
       "title": "Precision CAD drafting",
       "highlight": "for electrical projects.",
       "text": "From site markups to construction-ready drawings, we produce accurate electrical schematics, panel layouts and as-built sets.",
-      "formats": ["DWG", "DXF", "PDF", "STEP", "IGES"]
+      "formats": ["DWG", "DXF", "PDF", "STEP", "IGES"],
+      "images": ["single-line-diagram.svg", "schematic.svg"]
     },
     "products": { "eyebrow": "Electrical products", "title": "Drives and transformers" },
     "why": {

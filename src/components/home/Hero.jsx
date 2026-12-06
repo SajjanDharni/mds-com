@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import WorkImage from '@/components/WorkImage'
+import ContentImage from '@/components/ContentImage'
 
-export default function Hero({ eyebrow, title, highlight, text, formats }) {
+export default function Hero({ eyebrow, title, highlight, text, formats, images }) {
   return (
     <section className="hero-bg relative isolate overflow-hidden">
       <div className="container-page grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:py-24">
@@ -24,8 +24,8 @@ export default function Hero({ eyebrow, title, highlight, text, formats }) {
         {/* AutoCAD-style drawings */}
         <div className="relative pb-10 sm:pb-14">
           <div className="absolute inset-0 -z-10 rounded-full bg-blueprint/20 blur-3xl dark:bg-blueprint/10" />
-          <WorkImage kind="sld" className="w-[88%] rounded-md shadow-2xl ring-1 ring-black/30" />
-          <WorkImage kind="schematic" className="absolute bottom-0 right-0 w-[58%] rounded-md shadow-2xl ring-1 ring-black/30" />
+          <ContentImage file={images[0]} alt="" className="aspect-[4/3] w-[88%] rounded-md shadow-2xl ring-1 ring-black/30" />
+          <ContentImage file={images[1]} alt="" className="absolute bottom-0 right-0 aspect-[4/3] w-[58%] rounded-md shadow-2xl ring-1 ring-black/30" />
         </div>
       </div>
     </section>

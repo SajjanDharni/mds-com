@@ -16,8 +16,8 @@ DirectorySlash On
   ExpiresByType application/javascript "access plus 1 year"
   ExpiresByType text/javascript "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 month"
-  # Photos keep the same name between builds, so cache them briefly to pick up replacements.
+  # Images keep the same name between builds, so cache them briefly to pick up replacements.
+  ExpiresByType image/svg+xml "access plus 1 day"
   ExpiresByType image/jpeg "access plus 1 day"
   ExpiresByType image/png "access plus 1 day"
   ExpiresByType image/webp "access plus 1 day"
