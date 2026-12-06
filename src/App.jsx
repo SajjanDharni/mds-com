@@ -1,15 +1,15 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
-import Layout from './components/Layout'
-import Home from './pages/Home'
+import Layout from '@/components/Layout'
+import Home from '@/pages/Home'
 
 // Home ships in the main bundle; every other route is split out and loaded on demand.
-const Services = lazy(() => import('./pages/Services'))
-const ProjectPage = lazy(() => import('./pages/ProjectPage'))
-const Products = lazy(() => import('./pages/Products'))
-const ProductPage = lazy(() => import('./pages/ProductPage'))
-const Contact = lazy(() => import('./pages/Contact'))
-const NotFound = lazy(() => import('./pages/NotFound'))
+const Services = lazy(() => import('@/pages/Services'))
+const ProjectPage = lazy(() => import('@/pages/ProjectPage'))
+const Products = lazy(() => import('@/pages/Products'))
+const ProductPage = lazy(() => import('@/pages/ProductPage'))
+const Contact = lazy(() => import('@/pages/Contact'))
+const NotFound = lazy(() => import('@/pages/NotFound'))
 
 export default function App() {
   return (

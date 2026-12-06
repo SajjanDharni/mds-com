@@ -1,0 +1,19 @@
+{
+  "name": "Manjeet Drafting Solutions",
+  "short": "MDS",
+  "domain": "manjeetdraftingsolutions.com",
+  "url": "https://manjeetdraftingsolutions.com",
+  "tagline": "Electrical drives, transformers and CAD drafting, engineered right.",
+  "emails": [
+    "info@manjeetdraftingsolutions.com"
+  ],
+  "phones": [
+    { "label": "India", "number": "+91 98884 87520" }
+  ],
+  "nav": [
+    { "to": "/", "label": "Home", "end": true },
+    { "to": "/products", "label": "Products" },
+    { "to": "/services", "label": "Services" },
+    { "to": "/contact", "label": "Contact" }
+  ]
+}

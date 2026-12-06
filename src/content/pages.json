@@ -1,0 +1,69 @@
+{
+  "home": {
+    "seo": {
+      "title": "CAD Drafting & Transformers",
+      "description": "Professional electrical CAD drafting: schematics, panel layouts and as-built drawings, plus drives and dry-type and oil-filled transformers."
+    },
+    "hero": {
+      "eyebrow": "CAD drafting solutions",
+      "title": "Precision CAD drafting",
+      "highlight": "for electrical projects.",
+      "text": "From site markups to construction-ready drawings, we produce accurate electrical schematics, panel layouts and as-built sets.",
+      "formats": ["DWG", "DXF", "PDF", "STEP", "IGES"]
+    },
+    "products": { "eyebrow": "Electrical products", "title": "Drives and transformers" },
+    "why": {
+      "eyebrow": "Why MDS",
+      "title": "Engineering you can build from",
+      "items": [
+        { "title": "Motor control", "text": "Variable speed drives matched to your motor and process." },
+        { "title": "Power distribution", "text": "Dry-type and oil-filled transformers for reliable industrial and commercial supply." },
+        { "title": "Drawn by engineers", "text": "Every installation backed by clear CAD documentation to IEC and Australian (AS/NZS) standards." }
+      ]
+    },
+    "work": { "eyebrow": "CAD drafting", "title": "Recent electrical drafting work" },
+    "cta": {
+      "title": "Need a drive, transformer or drawing set?",
+      "text": "Send us your requirements and we will reply with a clear quote and timeline."
+    }
+  },
+  "products": {
+    "seo": {
+      "title": "Drives & Transformers",
+      "description": "Variable speed drives and dry-type and oil-filled distribution transformers for industrial and commercial applications. Request a quote or datasheet."
+    },
+    "eyebrow": "Products",
+    "title": "Variable speed drives and transformers",
+    "listHeading": "Our products",
+    "intro": "Variable speed drives and dry-type and oil-filled transformers for industrial applications."
+  },
+  "services": {
+    "seo": {
+      "title": "Electrical CAD Drafting",
+      "description": "Electrical CAD drafting services: schematics, panel and MCC layouts and as-built drawings to IEC and AS/NZS standards, with recent project case studies."
+    },
+    "eyebrow": "Services",
+    "title": "Electrical CAD drafting solutions",
+    "intro": "Precise documentation for electrical design, fabrication and installation, drawn to international (IEC) and Australian (AS/NZS) standards.",
+    "offerings": {
+      "eyebrow": "What we draw",
+      "title": "Drafting services",
+      "items": [
+        { "title": "Electrical schematics", "text": "Single-line diagrams, control and wiring schematics for drives and panels." },
+        { "title": "Panel & MCC layouts", "text": "General arrangement, busbar and door layouts with cable and terminal schedules." },
+        { "title": "As-built & redraw", "text": "Convert paper, PDF or site markups into clean, editable CAD files." },
+        { "title": "Mechanical & architectural", "text": "Supporting plans, elevations, assemblies and fabrication drawings." }
+      ]
+    },
+    "work": { "eyebrow": "Portfolio", "title": "Recent work" }
+  },
+  "contact": {
+    "seo": {
+      "title": "Contact Us",
+      "description": "Contact Manjeet Drafting Solutions for an electrical CAD drafting quote, or an enquiry about variable speed drives and distribution transformers."
+    },
+    "eyebrow": "Contact",
+    "title": "Contact us for a quote",
+    "intro": "Product enquiries, quotes or drafting projects. We reply promptly."
+  }
+}

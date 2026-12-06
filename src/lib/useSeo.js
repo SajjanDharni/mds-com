@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { getMeta, headTags } from './seo'
+import { getMeta, headTags } from '@/lib/seo'
 
 // Keeps <head> in sync on client-side navigation. The initial head is written at build time
 // by scripts/prerender.mjs from the same data.

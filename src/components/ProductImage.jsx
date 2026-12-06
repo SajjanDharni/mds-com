@@ -139,6 +139,38 @@ function Transformer({ id }) {
   )
 }
 
+// Oil-filled transformer: finned steel tank, conservator and porcelain bushings.
+function OilTransformer({ id }) {
+  return (
+    <>
+      <rect x="84" y="262" width="232" height="14" rx="2" fill={`url(#${id}-dark)`} />
+      <g fill={`url(#${id}-metal)`} stroke="#6f7478">
+        {[0, 1, 2, 3].map((i) => <rect key={i} x={70 + i * 11} y="128" width="8" height="120" rx="4" />)}
+        {[0, 1, 2, 3].map((i) => <rect key={i} x={289 + i * 11} y="128" width="8" height="120" rx="4" />)}
+      </g>
+      <rect x="114" y="112" width="172" height="150" rx="4" fill={`url(#${id}-metal)`} stroke="#6f7478" strokeWidth="1.500" />
+      <rect x="106" y="100" width="188" height="14" rx="3" fill={`url(#${id}-metal)`} stroke="#6f7478" />
+      {[0, 1, 2].map((i) => {
+        const x = 140 + i * 42
+        return (
+          <g key={i}>
+            <rect x={x - 3} y="52" width="6" height="48" fill="#8d9296" />
+            {[0, 1, 2, 3].map((k) => <ellipse key={k} cx={x} cy={62 + k * 10} rx="11" ry="4" fill={`url(#${id}-resin)`} stroke="#7a4410" />)}
+            <circle cx={x} cy="50" r="5" fill={`url(#${id}-copper)`} stroke="#5d2f0e" />
+          </g>
+        )
+      })}
+      <path d="M270 100V70" stroke="#6f7478" strokeWidth="5" />
+      <rect x="246" y="40" width="82" height="32" rx="16" fill={`url(#${id}-metal)`} stroke="#6f7478" />
+      <rect x="150" y="150" width="100" height="40" rx="3" fill="#e6e8ea" stroke="#8d9296" />
+      <text x="200" y="174" textAnchor="middle" fontFamily="ui-sans-serif,Arial" fontSize="10" fontWeight="800" letterSpacing="2" fill="#1c1e21">ONAN</text>
+      <circle cx="144" cy="226" r="11" fill="#e6e8ea" stroke="#474b50" strokeWidth="2" />
+      <path d="M144 226l5-6" stroke="#d4372f" strokeWidth="2" strokeLinecap="round" />
+      <rect x="236" y="232" width="30" height="12" rx="3" fill="#25292d" />
+    </>
+  )
+}
+
 // Control panel / MCC: tall cabinet with double doors, meters, lamps and louvres.
 function Panel({ id }) {
   return (
@@ -199,7 +231,7 @@ function Option({ id }) {
   )
 }
 
-const kinds = { drive: Drive, softstarter: SoftStarter, transformer: Transformer, panel: Panel, option: Option }
+const kinds = { drive: Drive, softstarter: SoftStarter, transformer: Transformer, oiltransformer: OilTransformer, panel: Panel, option: Option }
 
 export default function ProductImage({ kind = 'drive', className = '' }) {
   const Art = kinds[kind] ?? Drive

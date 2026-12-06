@@ -1,5 +1,5 @@
 import manifest from '@/content/products/index.json'
-import { makeCollection } from './collection'
+import { makeCollection } from '@/lib/collection'
 
 const bodies = import.meta.glob('../content/products/*.md', { query: '?raw', import: 'default', eager: true })
 export const products = makeCollection(manifest, bodies)

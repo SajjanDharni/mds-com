@@ -1,27 +1,23 @@
 import { site } from '@/site'
-import { products } from './products'
-import { projects } from './projects'
+import text from '@/content/pages.json'
+import { products } from '@/lib/products'
+import { projects } from '@/lib/projects'
 
 // Single source of truth for per-page <head> data. Used at build time (prerender) and at
 // runtime (client-side navigation via useSeo).
 
+// Search results cut titles off at about 60 characters, so long ones use the short name.
+const withName = (title) => {
+  const full = `${title} | ${site.name}`
+  return full.length <= 60 ? full : `${title} | ${site.short}`
+}
+
+// Page titles and descriptions come from src/content/pages.json.
 const staticPages = {
-  '/': {
-    title: `${site.name} | Electrical CAD Drafting, Drives & Transformers`,
-    description: 'Professional electrical CAD drafting: schematics, panel layouts and as-built drawings, plus variable speed drives and dry-type transformers.',
-  },
-  '/services': {
-    title: `Electrical CAD Drafting Services | ${site.name}`,
-    description: 'Electrical CAD drafting: schematics, panel and MCC layouts, as-built drawings, with recent project case studies.',
-  },
-  '/products': {
-    title: `Variable Speed Drives & Transformers | ${site.name}`,
-    description: 'Variable speed drives and dry-type transformers for industrial applications.',
-  },
-  '/contact': {
-    title: `Contact | ${site.name}`,
-    description: 'Contact Manjeet Drafting Solutions for a CAD drafting quote or product enquiry.',
-  },
+  '/': { ...text.home.seo, title: `${site.name} | ${text.home.seo.title}` },
+  ...Object.fromEntries(
+    ['services', 'products', 'contact'].map((key) => [`/${key}`, { ...text[key].seo, title: withName(text[key].seo.title) }]),
+  ),
 }
 
 const organization = {
@@ -31,21 +27,23 @@ const organization = {
   url: site.url,
   description: site.tagline,
   areaServed: 'AU',
+  email: site.email,
+  telephone: site.phones.map((p) => p.number),
 }
 
 const pages = [
   ...Object.entries(staticPages).map(([path, m]) => ({ path, ...m, jsonLd: path === '/' ? organization : undefined })),
   ...projects.all.map((p) => ({
     path: `/services/${p.slug}`,
-    title: `${p.title} | ${site.name}`,
-    description: p.excerpt,
+    title: withName(p.title),
+    description: p.seoDescription ?? p.excerpt,
     lastmod: p.date,
     jsonLd: { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.excerpt, datePublished: p.date, publisher: { '@type': 'Organization', name: site.name } },
   })),
   ...products.all.map((p) => ({
     path: `/products/${p.slug}`,
-    title: `${p.title} | ${site.name}`,
-    description: p.excerpt,
+    title: withName(p.title),
+    description: p.seoDescription ?? p.excerpt,
     lastmod: p.date,
     jsonLd: { '@context': 'https://schema.org', '@type': 'Product', name: p.title, description: p.excerpt, category: p.category, brand: { '@type': 'Brand', name: site.name } },
   })),

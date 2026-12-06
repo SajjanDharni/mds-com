@@ -1,18 +1,15 @@
 import { Link } from 'react-router-dom'
-import WorkImage from './WorkImage'
-import ProductImage from './ProductImage'
-
-const card =
-  'group flex flex-col'
+import WorkImage from '@/components/WorkImage'
+import ProductImage from '@/components/ProductImage'
 
 function Card({ to, image, label, title, excerpt }) {
   return (
-    <Link to={to} className={card}>
+    <Link to={to} className="group flex flex-col">
       {image}
       <div className="pt-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-blueprint-dark dark:text-blueprint-light">{label}</p>
-        <h3 className="mt-1 font-semibold text-navy-900 group-hover:text-blueprint-dark dark:text-white dark:group-hover:text-blueprint-light">{title}</h3>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{excerpt}</p>
+        <p className="card-label">{label}</p>
+        <h3 className="text-heading mt-1 font-semibold group-hover:text-blueprint-dark dark:text-white dark:group-hover:text-blueprint-light">{title}</h3>
+        <p className="text-muted mt-2 text-sm">{excerpt}</p>
       </div>
     </Link>
   )

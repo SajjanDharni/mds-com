@@ -1,40 +1,35 @@
 import PageHeader from '@/components/PageHeader'
+import SectionHeading from '@/components/SectionHeading'
 import { ProjectCard } from '@/components/Cards'
 import { projects } from '@/lib/projects'
+import pages from '@/content/pages.json'
 
-const offerings = [
-  ['Electrical schematics', 'Single-line diagrams, control and wiring schematics for drives and panels.'],
-  ['Panel & MCC layouts', 'General arrangement, busbar and door layouts with cable and terminal schedules.'],
-  ['As-built & redraw', 'Convert paper, PDF or site markups into clean, editable CAD files.'],
-  ['Mechanical & architectural', 'Supporting plans, elevations, assemblies and fabrication drawings.'],
-]
+const text = pages.services
 
 export default function Services() {
   return (
     <>
-      <PageHeader eyebrow="Services" title="Electrical CAD drafting solutions">
-        Precise documentation for electrical design, fabrication and installation, drawn to international (IEC) and Australian (AS/NZS) standards.
+      <PageHeader eyebrow={text.eyebrow} title={text.title}>
+        {text.intro}
       </PageHeader>
 
-      <section className="py-10 sm:py-14">
+      <section className="section">
         <div className="container-page">
-          <p className="eyebrow">What we draw</p>
-          <h2 className="section-title">Drafting services</h2>
+          <SectionHeading eyebrow={text.offerings.eyebrow} title={text.offerings.title} />
           <div className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2">
-            {offerings.map(([t, d]) => (
-              <div key={t} className="border-t-2 border-blueprint pt-3">
-                <h3 className="font-semibold text-navy-900 dark:text-white">{t}</h3>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{d}</p>
+            {text.offerings.items.map((item) => (
+              <div key={item.title} className="feature pt-3">
+                <h3 className="text-heading font-semibold">{item.title}</h3>
+                <p className="text-muted mt-1 text-sm">{item.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-alt py-10 sm:py-14">
+      <section className="section section-alt">
         <div className="container-page">
-          <p className="eyebrow">Portfolio</p>
-          <h2 className="section-title">Recent work</h2>
+          <SectionHeading eyebrow={text.work.eyebrow} title={text.work.title} />
           <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {projects.all.map((p) => <ProjectCard key={p.slug} p={p} />)}
           </div>

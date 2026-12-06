@@ -14,8 +14,14 @@
     --bp: 6 182 212;
     --bp-dark: 14 116 144;
     --bp-light: 103 232 249;
+    --hero-base: 244 247 250;
+    --hero-top: rgb(255 255 255);
+    --hero-bottom: rgb(var(--bp) / 0.16);
+    /* SVG data URIs cannot read variables, so the pattern colour is written inside it. */
+    --hero-pattern: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%230b1f3a' stroke-opacity='.10' stroke-width='1.5'><path d='M0 40h50l15 15h45M160 100h-60l-15-15H60M40 160v-50l15-15M120 0v30l15 15M0 130h30M130 160v-20h30'/><g fill='%230b1f3a' fill-opacity='.10' stroke='none'><circle cx='50' cy='40' r='3'/><circle cx='110' cy='55' r='3'/><circle cx='60' cy='85' r='3'/><circle cx='55' cy='95' r='3'/><circle cx='135' cy='45' r='3'/><circle cx='30' cy='130' r='3'/></g></svg>");
   }
   :root.dark {
+    color-scheme: dark;
     --navy-950: 26 29 34;
     --navy-900: 38 42 48;
     --navy-800: 54 59 66;
@@ -23,6 +29,11 @@
     --bp: 34 211 238;
     --bp-dark: 6 182 212;
     --bp-light: 165 243 252;
+    --hero-base: var(--navy-950);
+    --hero-top: rgb(var(--navy-900));
+    --hero-bottom: rgb(var(--navy-950));
+    /* SVG data URIs cannot read variables, so the pattern colour is written inside it. */
+    --hero-pattern: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%2367e8f9' stroke-opacity='.14' stroke-width='1.5'><path d='M0 40h50l15 15h45M160 100h-60l-15-15H60M40 160v-50l15-15M120 0v30l15 15M0 130h30M130 160v-20h30'/><g fill='%2367e8f9' fill-opacity='.14' stroke='none'><circle cx='50' cy='40' r='3'/><circle cx='110' cy='55' r='3'/><circle cx='60' cy='85' r='3'/><circle cx='55' cy='95' r='3'/><circle cx='135' cy='45' r='3'/><circle cx='30' cy='130' r='3'/></g></svg>");
   }
 
   html { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
@@ -31,24 +42,19 @@
 }
 
 @layer components {
+  .section { @apply py-12 sm:py-16; }
   .section-alt { @apply bg-blueprint/[0.09] dark:bg-white/[0.05]; }
   .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.2em] text-blueprint-dark dark:text-blueprint-light; }
   .section-title { @apply mt-2 text-2xl font-extrabold tracking-tight text-navy-900 dark:text-white sm:text-3xl; }
-  .blueprint-bg {
-    background-color: rgb(var(--navy-900));
-    background-image:
-      linear-gradient(rgba(103, 232, 249, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(103, 232, 249, 0.07) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
   .hero-bg {
-    background-color: #f4f7fa;
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%230b1f3a' stroke-opacity='.10' stroke-width='1.5'><path d='M0 40h50l15 15h45M160 100h-60l-15-15H60M40 160v-50l15-15M120 0v30l15 15M0 130h30M130 160v-20h30'/><g fill='%230b1f3a' fill-opacity='.10' stroke='none'><circle cx='50' cy='40' r='3'/><circle cx='110' cy='55' r='3'/><circle cx='60' cy='85' r='3'/><circle cx='55' cy='95' r='3'/><circle cx='135' cy='45' r='3'/><circle cx='30' cy='130' r='3'/></g></svg>"), linear-gradient(180deg, #ffffff 0%, rgb(var(--bp) / 0.16) 100%);
+    background-color: rgb(var(--hero-base));
+    background-image: var(--hero-pattern), linear-gradient(180deg, var(--hero-top) 0%, var(--hero-bottom) 100%);
   }
-  .dark .hero-bg {
-    background-color: rgb(var(--navy-950));
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%2367e8f9' stroke-opacity='.14' stroke-width='1.5'><path d='M0 40h50l15 15h45M160 100h-60l-15-15H60M40 160v-50l15-15M120 0v30l15 15M0 130h30M130 160v-20h30'/><g fill='%2367e8f9' fill-opacity='.14' stroke='none'><circle cx='50' cy='40' r='3'/><circle cx='110' cy='55' r='3'/><circle cx='60' cy='85' r='3'/><circle cx='55' cy='95' r='3'/><circle cx='135' cy='45' r='3'/><circle cx='30' cy='130' r='3'/></g></svg>"), linear-gradient(180deg, rgb(var(--navy-900)) 0%, rgb(var(--navy-950)) 100%);
-  }
+  .text-heading { @apply text-navy-900 dark:text-white; }
+  .text-muted { @apply text-slate-600 dark:text-slate-400; }
+  .text-link { @apply text-sm font-semibold text-blueprint-dark dark:text-blueprint-light; }
+  .card-label { @apply text-xs font-semibold uppercase tracking-wide text-blueprint-dark dark:text-blueprint-light; }
+  .feature { @apply border-t-2 border-blueprint; }
   .btn { @apply inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold transition-colors; }
   .btn-primary { @apply bg-blueprint text-navy-950 hover:bg-blueprint-light; }
   .btn-outline { @apply border border-white/40 text-white hover:bg-white/10; }

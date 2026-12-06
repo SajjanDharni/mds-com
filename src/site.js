@@ -1,17 +1,9 @@
-// Central site details. Replace the placeholders when real details are ready.
+// Business details live in src/content/site.json; edit that file, not this one.
+import data from '@/content/site.json'
+
 export const site = {
-  name: 'Manjeet Drafting Solutions',
-  short: 'MDS',
-  domain: 'manjeetdraftingsolutions.com',
-  url: 'https://manjeetdraftingsolutions.com',
-  email: 'info@manjeetdraftingsolutions.com', // placeholder
-  phone: '+61 0 0000 0000', // placeholder
-  tagline: 'Electrical drives, transformers and CAD drafting, engineered right.',
+  ...data,
+  email: data.emails[0], // main address, used by the contact form messages
 }
 
-export const nav = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/products', label: 'Products' },
-  { to: '/services', label: 'Services' },
-  { to: '/contact', label: 'Contact' },
-]
+export const nav = data.nav

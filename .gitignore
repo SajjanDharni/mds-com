@@ -4,3 +4,4 @@ dist-ssr
 .build-worktree/
 .env
 .env.local
+*.zip
