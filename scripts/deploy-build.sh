@@ -29,6 +29,12 @@ fi
 SRC_REF="$(git rev-parse --abbrev-ref HEAD)"
 SRC_SHA="$(git rev-parse --short HEAD)"
 
+# Without the key the contact form only opens the visitor's email app, so don't publish that.
+if ! node -e "import('vite').then(({ loadEnv }) => process.exit(loadEnv('production', '.', 'VITE_').VITE_WEB3FORMS_KEY?.trim() ? 0 : 1))"; then
+	echo "error: VITE_WEB3FORMS_KEY is not set — add it to .env (see .env.example)." >&2
+	exit 1
+fi
+
 # 1. Fresh production build.
 npm run build
 

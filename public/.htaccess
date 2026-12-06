@@ -17,7 +17,10 @@ DirectorySlash On
   ExpiresByType text/javascript "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 month"
-  ExpiresByType image/webp "access plus 1 year"
+  # Photos keep the same name between builds, so cache them briefly to pick up replacements.
+  ExpiresByType image/jpeg "access plus 1 day"
+  ExpiresByType image/png "access plus 1 day"
+  ExpiresByType image/webp "access plus 1 day"
   ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType application/xml "access plus 1 day"
 </IfModule>

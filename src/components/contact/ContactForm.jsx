@@ -9,6 +9,10 @@ export default function ContactForm() {
   const product = params.get('product')
   const messageRef = useRef(null)
   const [status, setStatus] = useState('idle') // idle | sending | sent | mailto | error
+  const [ready, setReady] = useState(false)
+
+  // The prerendered form has no handler yet, so sending stays disabled until React takes over.
+  useEffect(() => setReady(true), [])
 
   // Prefill after mount, never during render, so the prerendered HTML matches on hydration.
   useEffect(() => {
@@ -34,7 +38,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mx-auto max-w-2xl space-y-4">
+    <form method="post" onSubmit={onSubmit} className="mx-auto max-w-2xl space-y-4">
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="name" label="Name" required><input id="name" name="name" required autoComplete="name" className="field" /></Field>
@@ -47,7 +51,7 @@ export default function ContactForm() {
       <Field id="message" label="Message" required>
         <textarea ref={messageRef} id="message" name="message" required rows={5} className="field" />
       </Field>
-      <button type="submit" disabled={status === 'sending'} className="btn btn-dark w-full disabled:opacity-60 sm:w-auto">
+      <button type="submit" disabled={!ready || status === 'sending'} className="btn btn-dark w-full disabled:opacity-60 sm:w-auto">
         {status === 'sending' ? 'Sending…' : 'Send message'}
       </button>
       <FormStatus status={status} />

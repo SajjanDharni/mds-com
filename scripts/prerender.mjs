@@ -20,9 +20,10 @@ function page(path, html) {
     ...(meta.jsonLd ? [`<script type="application/ld+json" data-seo>${JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')}</script>`] : []),
   ].join('\n    ')
   return template
-    .replace(/<title>.*?<\/title>/, `<title>${esc(meta.title)}</title>`)
-    .replace('</head>', `    ${head}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
+    // Function replacers, so "$" in page content is not read as a replacement pattern.
+    .replace(/<title>.*?<\/title>/, () => `<title>${esc(meta.title)}</title>`)
+    .replace('</head>', () => `    ${head}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`)
 }
 
 for (const { path } of allPages) {

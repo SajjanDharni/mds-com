@@ -5,10 +5,10 @@ Website for Manjeet Drafting Solutions: React, Vite, Tailwind and Radix UI, prer
 ## Commands
 - `npm run dev`: local dev server
 - `npm run build`: builds and prerenders every page, including `sitemap.xml`
-- `npm run deploy:build -- --push`: builds, then force-pushes the output to the `build` branch, which Hostinger deploys. The working tree must be committed first.
+- `npm run deploy:build -- --push`: builds, then force-pushes the output to the `build` branch, which Hostinger deploys. The working tree must be committed and the Web3Forms key set first.
 
 ## Editing content
-- Put visible text and contact details in the JSON files, not in components: `site.json` for business details and the menu, `pages.json` for page text and search-result descriptions. Form labels, buttons and the 404 page are still in code.
+- Put visible text and contact details in the JSON files, not in components: `site.json` for business details and the menu, `pages.json` for page text and search-result descriptions. Form labels, buttons, error messages and the 404 page are still in code.
 - `emails` and `phones` accept several entries. The first email is the main one. A phone `label` is optional.
 
 ## Adding a product or project
@@ -17,6 +17,8 @@ Website for Manjeet Drafting Solutions: React, Vite, Tailwind and Radix UI, prer
    - Products: `slug`, `title`, `category`, `excerpt`, `date`, `art`, `specs`
    - Projects: copy the fields of an existing entry
 3. Set `"showOnHome": true` to list it on the home page.
+
+For a real photo, put it in the images folder under `public` and set `image` to its file name; it replaces the illustration. Use a white background, and only photos you have permission to use.
 
 Product filter tabs come from the `category` values. `art` picks the illustration:
 - Products: `drive`, `transformer`, `oiltransformer`, `softstarter`, `panel`, `option`

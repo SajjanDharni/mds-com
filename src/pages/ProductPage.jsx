@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import Markdown from '@/components/Markdown'
-import ProductImage from '@/components/ProductImage'
+import ProductPicture from '@/components/ProductPicture'
 import { products } from '@/lib/products'
 import NotFound from '@/pages/NotFound'
 
@@ -12,7 +12,7 @@ export default function ProductPage() {
     <article className="container-page section">
       <Link to="/products" className="text-link">← All products</Link>
       <div className="mt-4 grid gap-6 md:grid-cols-2">
-        <ProductImage kind={p.art} className="aspect-[5/4] w-full" />
+        <ProductPicture product={p} className="aspect-[5/4] w-full" />
         <div>
           <p className="card-label">{p.category}</p>
           <h1 className="text-heading mt-1 text-3xl font-black">{p.title}</h1>
