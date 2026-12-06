@@ -5,7 +5,17 @@ Website for Manjeet Drafting Solutions: React, Vite, Tailwind and Radix UI, prer
 ## Commands
 - `npm run dev`: local dev server
 - `npm run build`: builds and prerenders every page, including `sitemap.xml`
-- `npm run deploy:build -- --push`: builds, then force-pushes the output to the `build` branch, which Hostinger deploys. The working tree must be committed and the Web3Forms key set first.
+- `npm run deploy:build -- --push`: builds, then force-pushes the output to the `build` branch. Hostinger's GitHub sync is not enabled, so this does not update the live site.
+
+## Deploying
+Uses the Hostinger CLI (sign in once with `hostinger auth login`). Check `.env` has the Web3Forms key, then:
+
+```sh
+npm run build
+hostinger up ./dist --domain manjeetdraftingsolutions.com
+```
+
+This replaces all files on the live site. Add `--dry-run` to preview without changing anything.
 
 ## Editing content
 - Put visible text and contact details in the JSON files, not in components: `site.json` for business details and the menu, `pages.json` for page text and search-result descriptions. Form labels, buttons, error messages and the 404 page are still in code.
